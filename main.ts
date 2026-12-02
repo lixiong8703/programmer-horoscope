@@ -15,6 +15,9 @@ const HOROSCOPE =
 
 // The gate wants UTF-8 text of 1 to 159 characters on a single line and not
 // only white space; fail loudly here rather than ship an invalid entry.
+// The length is counted the way the gate counts it: string length in
+// characters, which for this pure-ASCII line equals its byte count (136).
+const MAX_CHARS = 159;
 function checkLine(line: string): void {
   if (line.includes('\n') || line.includes('\r')) {
     throw new Error('horoscope must be a single line');
@@ -22,8 +25,8 @@ function checkLine(line: string): void {
   if (line.trim().length === 0) {
     throw new Error('horoscope must not be blank');
   }
-  if (line.length < 1 || line.length > 159) {
-    throw new Error(`horoscope must be 1-159 characters, got ${line.length}`);
+  if (line.length < 1 || line.length > MAX_CHARS) {
+    throw new Error(`horoscope must be 1-${MAX_CHARS} characters, got ${line.length}`);
   }
 }
 
